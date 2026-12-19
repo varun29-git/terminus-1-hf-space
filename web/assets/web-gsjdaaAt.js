@@ -1,0 +1,1 @@
+import{u as e}from"./index-8676xFLy.js";var t=class extends e{async canResolveActivity(){throw this.unimplemented(`Not implemented on web.`)}async startActivity(){throw this.unimplemented(`Not implemented on web.`)}};export{t as AndroidIntentLauncherWeb};

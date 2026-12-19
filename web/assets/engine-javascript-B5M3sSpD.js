@@ -1,0 +1,1 @@
+export{r as createJavaScriptRegexEngine}from"./shiki-highlighter.aui-DdVpPWky.js";

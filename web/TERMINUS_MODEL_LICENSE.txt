@@ -1,0 +1,129 @@
+# Terminus Model License v1.0
+
+Copyright © 2026 Compact Intelligence.
+
+**TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION**
+
+## 1. Definitions
+
+**“License”** means the terms and conditions established in this document.
+
+**“Licensor”** means Compact Intelligence, as the owner of or authorised licensor of the rights granted under this License.
+
+**“Legal Entity”** means an entity together with all entities that directly or indirectly control, are controlled by, or are under common control with that entity. Control includes ownership of fifty percent (50%) or more of voting interests or the effective authority to direct management or policies.
+
+**“You” or “Your”** means the individual or Legal Entity exercising rights under this License.
+
+**“Work”** means the model weights, parameters, checkpoints, tokenizer, configuration files, and other materials expressly made available under this License.
+
+**“Derivative Works”** means modified versions of the Work, including fine-tuned, quantised, adapted, converted, pruned, or merged models incorporating materials governed by this License. Independent applications, software, and models shall not constitute Derivative Works solely because they interface with the Work or utilise its generated outputs.
+
+**“Commercial Use”** means use of the Work or Derivative Works for commercial advantage, monetary compensation, business operations, or the provision of commercial products or services.
+
+**“Annual Revenue”** means the consolidated worldwide revenue of a Legal Entity for its most recently completed financial year, calculated in accordance with applicable accounting standards. Equity financing, capital contributions, borrowings, and intra-group transactions are excluded. Revenue denominated in other currencies shall be converted into United States dollars using a recognised annual-average exchange rate.
+
+**“Threshold”** means Annual Revenue of one million United States dollars (USD 1,000,000).
+
+## 2. Grant of Copyright License
+
+Subject to the conditions of this License, including Section 5, the Licensor grants You a perpetual, worldwide, non-exclusive, royalty-free license under its applicable copyright and other licensable intellectual property rights to access, use, reproduce, modify, prepare Derivative Works of, publicly display, and distribute the Work and Derivative Works.
+
+These permissions are subject to the termination provisions of Section 11.
+
+## 3. Grant of Patent License
+
+Subject to the conditions of this License, including Section 5, the Licensor grants You a perpetual, worldwide, non-exclusive, royalty-free patent license covering patent claims controlled by the Licensor that are necessarily infringed through authorised use, reproduction, modification, or distribution of the Work.
+
+If You initiate patent litigation alleging that the Work infringes a patent, the patent rights granted to You under this License for that Work shall terminate upon commencement of such litigation.
+
+## 4. Redistribution
+
+You may distribute the Work and Derivative Works, with or without modifications, in any medium, provided that:
+
+(a) You provide recipients with a copy of this License and any applicable upstream licenses.
+
+(b) You retain relevant copyright, patent, trademark, licensing, and attribution notices.
+
+(c) You prominently identify modifications made to the Work.
+
+(d) You preserve applicable attribution notices contained in any accompanying NOTICE file.
+
+(e) You do not impose terms that remove or conflict with the conditions applicable to materials governed by this License.
+
+You may retain ownership of Your independently created modifications and distribute them under additional terms, subject to the continued applicability of this License to covered materials.
+
+Nothing in this License requires You to disclose proprietary modifications, training data, or application source code.
+
+Hosting or mirroring the Work solely for free download is permitted regardless of the hosting provider's Annual Revenue, provided that the requirements of this Section are satisfied.
+
+## 5. Commercial Use Limitation
+
+(a) Commercial Use of the Work and Derivative Works is permitted without licensing fees where Your Annual Revenue is below the Threshold.
+
+(b) If Your Annual Revenue equals or exceeds the Threshold, You must obtain a separate written commercial license from the Licensor before undertaking Commercial Use, except as provided below.
+
+(c) The Threshold shall apply to the Legal Entity as a whole, irrespective of whether revenue is directly attributable to the Work or Derivative Works.
+
+(d) Personal use, education, non-commercial use, scientific research, benchmarking, and evaluation that does not constitute operational commercial deployment are permitted regardless of Annual Revenue.
+
+(e) If You were previously eligible for free Commercial Use and subsequently reach or exceed the Threshold through ordinary business growth, You may continue Your existing Commercial Use for ninety (90) days following the end of the relevant financial year. You must obtain a commercial license or discontinue Commercial Use before this period expires.
+
+(f) You are responsible for determining Your eligibility under this Section. Where the Licensor has reasonable grounds to believe that Commercial Use is not authorised, the Licensor may request written confirmation of Your eligibility.
+
+(g) You shall not circumvent the Threshold through subsidiaries, intermediaries, contractors, or other arrangements intended to avoid the requirements of this License. Commercial deployments operated on behalf of an otherwise ineligible Legal Entity must be covered by an appropriate commercial license.
+
+Commercial licensing enquiries may be directed to build@compactintelligence.in.
+
+## 6. Ownership and Outputs
+
+The Licensor retains its applicable intellectual property rights in the Work.
+
+You retain Your applicable intellectual property rights in independently created modifications, contributions, and applications, subject to underlying rights in the Work.
+
+The Licensor does not claim ownership of outputs generated through authorised use of the Work or Derivative Works solely because those outputs were generated by the model.
+
+Persons who merely use an application or service powered by the Work, without independently operating or distributing the Work, are not required to obtain a separate model license solely for such use.
+
+## 7. Upstream Licenses
+
+The Work may incorporate materials distributed under third-party licenses, including the Apache License, Version 2.0.
+
+Such materials remain subject to their applicable upstream licenses. Nothing in this License restricts, revokes, or otherwise modifies rights independently granted under those licenses.
+
+The conditions of this License apply only to materials and rights that the Licensor is legally entitled to license, including the modified Work as a whole to the extent permitted by applicable law.
+
+Where this License conflicts with an applicable upstream license concerning independently licensed materials, the upstream license shall govern those materials.
+
+## 8. Trademarks
+
+This License does not grant permission to use the Licensor's trademarks, trade names, logos, or product names, except for reasonable factual identification of the origin of the Work and reproduction of applicable attribution notices.
+
+You may not represent or imply endorsement, sponsorship, or affiliation with the Licensor without prior written permission.
+
+## 9. Disclaimer of Warranty
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE WORK IS PROVIDED “AS IS” AND WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, ACCURACY, RELIABILITY, AND NON-INFRINGEMENT.
+
+You are solely responsible for determining the suitability of the Work for Your intended purposes and assume the risks associated with its use, modification, deployment, and distribution.
+
+## 10. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR AND ITS CONTRIBUTORS SHALL NOT BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES ARISING FROM THIS LICENSE OR THE USE OF, OR INABILITY TO USE, THE WORK, REGARDLESS OF THE LEGAL BASIS OF SUCH LIABILITY.
+
+Nothing in this License excludes or limits liability that cannot lawfully be excluded or limited.
+
+## 11. Termination
+
+The Licensor may terminate the rights granted under this License if You materially breach its conditions and fail to remedy such breach within thirty (30) days of receiving written notice.
+
+The Licensor may terminate such rights immediately in cases of deliberate material misrepresentation or repeated material breach, to the extent permitted by applicable law.
+
+A remedy period does not independently authorise Commercial Use that is otherwise prohibited under Section 5.
+
+Upon termination, You must cease exercising the terminated rights and discontinue use and distribution of affected materials to the extent required by applicable law.
+
+Termination shall not affect independently granted upstream rights or the rights of downstream recipients who remain compliant with their applicable licenses.
+
+If any provision of this License is determined to be unenforceable, the remaining provisions shall continue in effect to the extent permitted by applicable law.
+
+**END OF TERMS AND CONDITIONS**

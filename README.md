@@ -1,65 +1,56 @@
 ---
 title: Terminus 1
-emoji: 🧠
-colorFrom: indigo
-colorTo: purple
-sdk: gradio
-sdk_version: 4.44.0
-app_file: app.py
-pinned: false
-license: other
-license_name: compact-open-model-license-v1.0
-short_description: 1.7B multilingual model for English and 8 Indic languages
+emoji: 💬
+colorFrom: blue
+colorTo: yellow
+sdk: docker
+app_port: 7860
+models:
+- compactintelligence-ai/Terminus-1
+- compactintelligence-ai/Terminus-1-GGUF
+short_description: Compact multilingual intelligence by Compact Intelligence
+startup_duration_timeout: 15m
 ---
 
-# Terminus 1 — Hugging Face Space interface
+# Terminus 1 · Compact Intelligence
 
-Gradio chat interface for the Terminus 1 model. This repository is a standalone
-copy of the deployment interface used for the Hugging Face Space demo.
+The Compact Intelligence app interface, powered by Terminus 1 on a dedicated T4.
+The design uses the logo, typography and neutral colors of [Compact Intelligence](https://compactintelligence.in/).
 
-## What it is
+[Open the live Space](https://huggingface.co/spaces/Salvor-Hardin/Terminus-1) · [Mirrored Space revision](https://huggingface.co/spaces/Salvor-Hardin/Terminus-1/tree/bf32fd073ea2878f0b406203f7d07dc0a774adaa)
 
-A single-file Gradio `ChatInterface` that loads the model once at startup and
-reuses it across requests:
+- English and Indic chat, streaming, Off/Low/High thinking, stop, copy and retry.
+- Browser workspace with Markdown, CSV and sandboxed HTML previews, file import/export and pinning.
+- Calculator, browser Python worker and local text-PDF search.
+- Web lookup through the same-origin `/api/search` gateway: Google News RSS by default, or Tavily, Serper, or Brave when `TAVILY_API_KEY`, `SERPER_API_KEY`, or `BRAVE_API_KEY` is set as a Space secret.
+- Voice where supported by the browser. External services need the visitor's own connection and permissions.
 
-- `app.py` — the interface. Loads `compactintelligence-ai/Terminus-1` with
-  `trust_remote_code=True` in bfloat16, applies the chat template, and generates
-  greedily (256 new tokens, or 1024 with thinking mode enabled).
-- `requirements.txt` — pinned runtime dependencies.
-- `README.md` — this file. The YAML front matter above is the Space
-  configuration; keep it if you deploy this to Hugging Face.
+Chat inference is hosted. Workspace files and connection settings stay in the visitor's browser;
+conversation text, tool results and relevant document excerpts are sent to the hosted model when used.
+The application does not write transcripts or document uploads to server storage.
+Android-only actions and offline model execution require the Android app. This text-model demo does not accept image understanding requests.
 
-## Run locally
+[Android app](https://compactintelligence.in/terminus) · [Model](https://huggingface.co/compactintelligence-ai/Terminus-1) · [Technical report](https://compactintelligence.in/blog/terminus-1)
 
-```bash
-pip install -r requirements.txt
-python app.py
+The previous basic chat interface remains available at `/classic`.
+
+## Source and build
+
+Adapted from the user-owned [Compact Intelligence app](https://github.com/jijiji077/compact-intelligence-app).
+`frontend/` contains the hosted frontend source and lockfile. `web/` contains the
+compiled build served by the Docker image. To rebuild the frontend, run the following
+from the repository root with Node.js 24.
+
+```sh
+npm --prefix frontend ci
+npm --prefix frontend run build
+node frontend/toolPolicy.test.mjs
 ```
 
-Gradio prints a local URL. A GPU is recommended; `device_map="auto"` will fall
-back to CPU but generation will be slow.
+Publish `frontend/dist/` as `web/` when updating the build and keep the third-party
+notices in `web/THIRD_PARTY_NOTICES.txt`.
 
-## Deploy as a Hugging Face Space
-
-1. Create a Gradio Space (a GPU-backed Space needs a paid plan).
-2. Upload `app.py`, `requirements.txt`, and this `README.md`.
-3. The Space reads `app_file: app.py` from the front matter and starts the demo.
-
-Or use the helper script from the source repository:
-
-```bash
-python release/create_space.py --space <user-or-org>/terminus-1
-```
-
-## Links
-
-- Model: https://huggingface.co/compactintelligence-ai/Terminus-1
-- GGUF: https://huggingface.co/compactintelligence-ai/Terminus-1-GGUF
-- Code: https://github.com/varun29-git/terminus-1
-
-## Notes
-
-- The interface is a demo, not a production serving stack. It has no auth, rate
-  limiting, or request queueing.
-- `MODEL_ID` is hard-coded in `app.py`; change it to point at a different
-  checkpoint.
+Deploy the repository to a Docker Space using the configuration above. The image
+serves the checked-in web build and same-origin API on port 7860. The model
+runtime fetches its pinned model at startup. Configure search provider keys as
+Space secrets.

@@ -1,0 +1,1 @@
+Adapted from the user-owned Compact Intelligence app at https://github.com/jijiji077/compact-intelligence-app (local source base f6f584fa1af9516d43a2f5af1d6ffbb835b8ec45). Hosted web fork; original app source and APK are not modified. Third-party libraries retain their original licenses. Website fonts reference the original public website font assets.

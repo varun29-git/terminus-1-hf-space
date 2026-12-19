@@ -1,0 +1,624 @@
+@import "@fontsource-variable/inter-tight";
+@import "@fontsource-variable/inter";
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+@custom-variant data-open (&:where([data-state="open"], [data-open]:not([data-open="false"])));
+@custom-variant data-closed (&:where([data-state="closed"], [data-closed]:not([data-closed="false"])));
+
+@theme inline {
+  --font-sans: "Clash Grotesk", "Inter Tight Variable", "Inter Tight", "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Clash Display", "Inter Tight Variable", "Inter Tight", "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-document: var(--radius-sm);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-control: 0.5rem;
+  --radius-lg: var(--radius);
+  --radius-surface: 0.625rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-capsule: 9999px;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-code-surface: var(--code-surface);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --tint: 220;
+  --ci-space-1: 0.25rem;
+  --ci-space-2: 0.5rem;
+  --ci-space-3: 0.75rem;
+  --ci-space-4: 1rem;
+  --ci-control-height: 2.75rem;
+  --ci-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ci-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ci-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ci-duration-quick: 120ms;
+  --ci-duration-ui: 180ms;
+  --ci-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --ci-safe-bottom: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --ci-safe-left: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  --ci-safe-right: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+  --ci-blue: #333333;
+  --ci-champagne: #31c3f3;
+  --background: #f7f7f8;
+  --foreground: #24232b;
+  --code-surface: color-mix(in oklab, var(--foreground) 2.5%, var(--background));
+  --card: #ffffff;
+  --card-foreground: #24232b;
+  --popover: #ffffff;
+  --popover-foreground: #24232b;
+  --primary: #333333;
+  --primary-foreground: #ffffff;
+  --secondary: #f0eff2;
+  --secondary-foreground: #24232b;
+  --muted: #f0eff2;
+  --muted-foreground: #7d7c82;
+  --accent: #f1ece4;
+  --accent-foreground: #675134;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #e8e7e7;
+  --input: #e3e1e6;
+  --ring: #333333;
+  --sidebar: #f2f2f3;
+  --sidebar-foreground: #24232b;
+  --sidebar-primary: #333333;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f1ece4;
+  --sidebar-accent-foreground: #675134;
+  --sidebar-border: #e8e7e7;
+  --sidebar-ring: #333333;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0f0f10;
+  --foreground: #f4f3f6;
+  --code-surface: color-mix(in oklab, var(--foreground) 4%, var(--background));
+  --card: #19191b;
+  --card-foreground: #f4f3f6;
+  --popover: #19191b;
+  --popover-foreground: #f4f3f6;
+  --primary: #333333;
+  --primary-foreground: #ffffff;
+  --secondary: #19191b;
+  --secondary-foreground: #f4f3f6;
+  --muted: #19191b;
+  --muted-foreground: #9e9e9e;
+  --accent: #08294a;
+  --accent-foreground: #f1ece4;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: #303034;
+  --input: #343438;
+  --ring: #b9a98f;
+  --sidebar: #141416;
+  --sidebar-foreground: #f4f3f6;
+  --sidebar-primary: #333333;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #25232c;
+  --sidebar-accent-foreground: #f4f3f6;
+  --sidebar-border: #303034;
+  --sidebar-ring: #b9a98f;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    font-kerning: normal;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-optical-sizing: auto;
+    line-height: 1.5;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(74, 112, 148, 0.35) transparent;
+  }
+
+  .dark * {
+    scrollbar-color: rgba(183, 207, 232, 0.22) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgba(74, 112, 148, 0.35);
+  }
+
+  .dark *::-webkit-scrollbar-thumb {
+    background-color: rgba(183, 207, 232, 0.22);
+  }
+
+  .dark *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(183, 207, 232, 0.34);
+  }
+
+  ::selection {
+    color: #152233;
+    background: #d8eaff;
+  }
+
+  .dark ::selection {
+    color: #ffffff;
+    background: #333333;
+  }
+
+  :where(button, a, input, textarea, select, [role="button"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+.aui-md[data-status="running"] {
+  --aui-content: "●";
+}
+
+.aui-md[data-status="running"]::after,
+.aui-md[data-status="running"] > *::after,
+.aui-md[data-status="running"] li::after {
+  font-size: 0.7em;
+  line-height: 0;
+  vertical-align: 0.1em;
+  margin-left: 0.2rem;
+  margin-right: 0;
+}
+
+html,
+body,
+#root {
+  position: fixed;
+  inset: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+@keyframes ci-breathe {
+  0%,
+  100% {
+    opacity: 0.82;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ci-generating-logo {
+  animation: ci-breathe 2s var(--ci-ease-in-out) infinite;
+}
+
+.ci-chat-surface {
+  --ci-thread-max-width: 40rem;
+  background-color: #f7f7f8;
+  background-image: none;
+}
+
+@media (min-width: 1280px) {
+  .ci-chat-surface {
+    --ci-thread-max-width: 48rem;
+  }
+}
+
+@media (min-width: 1680px) {
+  .ci-chat-surface {
+    --ci-thread-max-width: 54rem;
+  }
+}
+
+.dark .ci-chat-surface {
+  background-color: #0f0f10;
+  background-image: none;
+}
+
+.ci-glass {
+  border-color: rgba(100, 96, 112, 0.15);
+  background-color: rgba(255, 255, 255, 0.7);
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color var(--ci-duration-ui) ease,
+    border-color var(--ci-duration-ui) ease,
+    box-shadow var(--ci-duration-ui) ease;
+}
+
+.dark .ci-glass {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(25, 25, 27, 0.76);
+  background-image: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.ci-glass-card {
+  border-color: rgba(70, 68, 78, 0.1);
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: 0 2px 12px rgba(20, 18, 28, 0.035);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.dark .ci-glass-card {
+  border-color: rgba(255, 255, 255, 0.055);
+  background-color: #19191b;
+  background-image: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.dark .ci-glass-rail {
+  border-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(20, 20, 22, 0.92);
+  background-image: none;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+/* The mobile Figma screens rely on compact cards, pill inputs and a fixed
+   four-item dock. Reuse the app's current controls while matching that rhythm. */
+@media (max-width: 767px) {
+  .ci-mobile-dock { display: flex; }
+  .ci-chat-surface [data-slot="thread-viewport"] { padding-top: 1rem; }
+  .ci-chat-surface [data-slot="composer-root"] { border-radius: 1rem; }
+
+  .ci-unified-controls-sheet[data-side="right"] {
+    inset-inline: 0;
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+    max-height: min(88dvh, 42rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 0;
+    border-radius: 1.25rem 1.25rem 0 0;
+  }
+
+  .ci-unified-controls-sheet[data-side="right"][data-starting-style],
+  .ci-unified-controls-sheet[data-side="right"][data-ending-style] {
+    transform: translateY(1.5rem);
+  }
+
+  [data-slot="empty-state-content"] {
+    scrollbar-width: none;
+  }
+
+  [data-slot="empty-state-content"]::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  #root:has([data-slot="composer-root"]:focus-within, [data-slot="composer-root"] [aria-label="Send message"]:active) .ci-mobile-dock {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .ci-chat-surface [data-slot="empty-state"] {
+    padding-inline: 0.75rem;
+  }
+
+  .ci-chat-surface [data-slot="composer-controls"] {
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+  }
+
+  .ci-chat-surface [data-slot="composer-root"] [aria-label="Select model"] {
+    max-width: 7.5rem;
+    padding-inline: 0.375rem;
+  }
+}
+
+.ci-button-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ci-space-3);
+}
+
+.ci-button-group > button,
+.ci-button-group > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--ci-control-height);
+}
+
+.aui-md,
+.prose,
+[data-slot="message-content"] {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.aui-md :where(pre, table) {
+  max-width: 100%;
+}
+
+.aui-md :where(ul, ol) {
+  padding-inline-start: 1.25em;
+}
+
+.aui-md :where(th, td) {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.aui-md :where(img, video) {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+
+.aui-md pre,
+.prose pre {
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+:where(button, [role="button"], a) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  :where([data-slot="input"], input:not([type="checkbox"]), select, textarea) {
+    font-size: 16px;
+  }
+
+  [data-slot="button"] {
+    min-height: 40px;
+  }
+
+  [data-slot="button"]:has(> svg:only-child) {
+    min-width: 40px;
+  }
+
+  .ci-mobile-dock > button {
+    min-width: 56px;
+    min-height: 44px;
+  }
+
+  .ci-chat-surface [data-slot="message-actions"] {
+    opacity: 1;
+  }
+
+  .ci-chat-surface [data-slot="message-actions"] > button,
+  .ci-chat-surface [data-slot="markdown-table-copy"],
+  .ci-chat-surface [data-slot="code-copy"],
+  .ci-chat-surface [data-slot="attachment-remove"] {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .ci-chat-surface [data-slot="code-header"],
+  .ci-chat-surface [data-slot="markdown-table-header"] {
+    min-height: 44px;
+  }
+}
+
+.ci-brand-gold {
+  color: var(--ci-champagne);
+  border-color: rgba(200, 180, 124, 0.28);
+  background-color: rgba(200, 180, 124, 0.075);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
+  [data-slot="sheet-content"][data-starting-style],
+  [data-slot="sheet-content"][data-ending-style],
+  [data-slot="dropdown-menu-content"][data-starting-style],
+  [data-slot="dropdown-menu-content"][data-ending-style],
+  [data-slot="tooltip-content"][data-starting-style],
+  [data-slot="tooltip-content"][data-ending-style] {
+    transform: none;
+  }
+
+  [data-slot="sheet-content"],
+  [data-slot="dropdown-menu-content"],
+  [data-slot="tooltip-content"] {
+    transition-duration: 120ms;
+  }
+
+  [data-slot="button"]:active {
+    scale: 1 !important;
+  }
+
+  .ci-generating-logo {
+    animation-name: ci-breathe-reduced;
+    animation-duration: 4s;
+  }
+
+  .ci-thinking-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+@keyframes ci-dot-exchange {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+@keyframes ci-breathe-reduced {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.ci-thinking-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  animation: ci-dot-exchange 1.05s var(--ci-ease-in-out) infinite;
+}
+
+.ci-thinking-dot:nth-child(odd) {
+  background-color: #333333;
+}
+
+.ci-thinking-dot:nth-child(even) {
+  background-color: #31c3f3;
+}
+
+.ci-thinking-dot-1 {
+  animation-delay: 0ms;
+}
+
+.ci-thinking-dot-2 {
+  animation-delay: 160ms;
+}
+
+.ci-thinking-dot-3 {
+  animation-delay: 320ms;
+}
+
+/* Shared press feedback for the Stage 5 control surfaces. */
+.ci-action {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ci-ease-out, cubic-bezier(0.16, 1, 0.3, 1));
+}
+
+.ci-action:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-slot="settings-section-link"]:hover,
+  [data-slot="workspace-drawer"] [role="tab"]:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (pointer: coarse) {
+  [data-slot="workspace-drawer"] :where(button, [role="tab"]) {
+    min-height: 44px;
+  }
+
+  [data-slot="workspace-drawer"] [data-slot="aui_thread-list-item-more"],
+  [data-slot="aui_thread-list-item"] [data-slot="aui_thread-list-item-more"] {
+    opacity: 1;
+  }
+
+  [data-slot="connections-panel"] :where(button, [role="button"]) {
+    min-height: 44px;
+  }
+
+  [data-slot="settings-page"] :where(button, [role="button"]):not([data-slot="button"]) {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ci-action:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* Compact Intelligence website brand. */
+@font-face {
+  font-family: 'Instrument Serif';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/instrumentserif/v5/jizHRFtNs2ka5fXjeivQ4LroWlx-6zAjjH7M.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face { font-family: "Clash Grotesk"; src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/O462VY6O6FTQCS72XVMTQHXAM4NN5CY3/TWF57ITZORMJ3MEWLQQIVO6BMXIB6FUR/MJQFMMOTEGNXDVM7HBBDTQHTVB2M7Y6G.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+@font-face { font-family: "Clash Grotesk"; src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/2SAK53YLUN7RMYJU4MYLSBV6SSSJEJZB/RXS4DPGJRKOUFZMF5X5BVUGNNKJT65XZ/DJS4RYGIUYUXJQOHY5VCZPKSTXUSHTSP.woff2"); font-display: swap; font-style: normal; font-weight: 500 }
+@font-face { font-family: "Clash Display"; src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/VFMK2COV3DN37JR7JQ4CAOJPZ7KWKNY7/ODD5YJNDLHZZB2MIT3DPVH4EIHAMZ34D/BSY64LPTT3OPLVKAZKL3AHKRWZ3D74AC.woff2"); font-display: swap; font-style: normal; font-weight: 400 }
+:root { --ci-champagne:#b9a98f; }
+[data-slot="empty-state-content"] h1 {font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-weight:400;}
+html,body,#root {overflow:hidden;}
+
+[data-slot="empty-greeting-heading"] {font-family:"Instrument Serif",Georgia,serif!important; font-style:italic; font-weight:400!important; font-size:clamp(2.5rem,6vw,3.6rem)!important; max-width:20ch!important;}
+
+/* Keep the composer above a phone keyboard in both embedded and direct views. */
+html,body,#root,.h-dvh {height:var(--ci-app-height,100dvh)!important;}
