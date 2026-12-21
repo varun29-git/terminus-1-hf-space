@@ -28,6 +28,9 @@ The design uses the logo, typography and neutral colors of [Compact Intelligence
 Chat inference is hosted. Workspace files and connection settings stay in the visitor's browser;
 conversation text, tool results and relevant document excerpts are sent to the hosted model when used.
 The application does not write transcripts or document uploads to server storage.
+Anonymous usage counts use random browser identifiers and private, content-free
+request metadata. You can opt out in Settings. See [usage privacy](https://salvor-hardin-terminus-1.hf.space/privacy/usage)
+and the [counter documentation](USAGE.md).
 Android-only actions and offline model execution require the Android app. This text-model demo does not accept image understanding requests.
 
 [Android app](https://compactintelligence.in/terminus) · [Model](https://huggingface.co/compactintelligence-ai/Terminus-1) · [Technical report](https://compactintelligence.in/blog/terminus-1)

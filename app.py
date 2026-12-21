@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import subprocess
 import time
+import uuid
 
 import gradio as gr
 from huggingface_hub import hf_hub_download
@@ -127,7 +128,16 @@ def respond(message,history,mode,budget):
         raise gr.Error('The request was interrupted. Please try again.') from None
 
 
-def create_demo():
+def create_demo(usage=None):
+    def measured_respond(message,history,mode,budget,request:gr.Request):
+        completed=False
+        try:
+            yield from respond(message,history,mode,budget)
+            completed=True
+        finally:
+            if usage is not None:
+                usage.record_sync('classic_generation',uuid.uuid4().hex,request.headers,
+                                  completed=completed,status=200 if completed else 503,purpose='chat')
     css = """
     html, body {margin:0; height:100%; overflow:hidden;}
     .gradio-container {
@@ -181,7 +191,7 @@ def create_demo():
                 gr.Markdown('AI can make mistakes. Verify important information.')
         mode.change(lambda value:DEFAULT_BUDGETS[value],inputs=mode,outputs=budget,queue=False)
         with gr.Column(elem_id='chat-area',scale=1):
-            gr.ChatInterface(respond,additional_inputs=[mode,budget],
+            gr.ChatInterface(measured_respond,additional_inputs=[mode,budget],
                 concurrency_limit=2,autofocus=False,
                 fill_height=True,analytics_enabled=False,
                 chatbot=gr.Chatbot(height=None,min_height=0,scale=1,show_label=False,
@@ -197,9 +207,11 @@ if __name__=='__main__':
     engine=start_engine()
     import uvicorn
     from web_gateway import create_web_app,attach_assets
-    demo,css=create_demo()
+    from usage_analytics import UsageRecorder
+    usage=UsageRecorder.from_environment()
+    demo,css=create_demo(usage)
     demo.queue(max_size=32,default_concurrency_limit=2)
-    web=create_web_app(Path(__file__).parent/'web')
+    web=create_web_app(Path(__file__).parent/'web',usage=usage)
     web=gr.mount_gradio_app(web,demo,path='/classic',css=css,show_error=False)
     attach_assets(web)
     uvicorn.run(web,host='0.0.0.0',port=7860,log_level='warning')

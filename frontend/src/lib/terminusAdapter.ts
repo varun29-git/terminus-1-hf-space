@@ -29,6 +29,7 @@ import { getModelsEndpointUrl, telemetryStore } from '@/lib/telemetryStore';
 import { executeToolByName } from '@/lib/tools/executors';
 import { MAX_PARALLEL_TOOL_CALLS, selectToolsForTurn } from '@/lib/toolPolicy';
 import { workspaceStore } from '@/lib/workspaceStore';
+import { usageHeaders, usageTurnId } from '@/lib/usageAnalytics';
 
 interface OpenAIToolCall {
   id: string;
@@ -238,7 +239,7 @@ export async function warmLocalPrefixCache(): Promise<void> {
 
     const res = await fetch(activeBaseUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...usageHeaders(activeBaseUrl, 'warmup') },
       body: JSON.stringify({
         model: modelId,
         messages,
@@ -711,6 +712,7 @@ function stripBudgetSentinel(text: string, trimPartialTail = false): string {
 }
 
 interface StreamAttemptParams {
+  usageTurn?: string;
   baseUrl: string;
   modelId: string;
   messages: OpenAIChatMessage[];
@@ -810,7 +812,7 @@ async function* streamCompletionAttempt(
   try {
     response = await fetch(baseUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...usageHeaders(baseUrl, 'chat', params.usageTurn) },
       body: JSON.stringify(requestBody),
       signal: streamController.signal,
     });
@@ -1264,6 +1266,8 @@ export function createTerminusAdapter(options: TerminusAdapterOptions): ChatMode
             ? [...messages, currentAssistantMsg]
             : messages;
 
+        const usageTurn = usageTurnId([...conversationMessages].reverse().find((m) => m.role === 'user')?.id);
+
         // The latest user message drives both document retrieval and tool gating.
         // It stays the same across tool-result follow-ups, so the gated tool set
         // is stable for the whole turn.
@@ -1361,6 +1365,7 @@ export function createTerminusAdapter(options: TerminusAdapterOptions): ChatMode
         const pass1Tools = approachingStepLimit ? [] : rawTools;
 
         let attempt = yield* streamCompletionAttempt({
+          usageTurn,
           baseUrl,
           modelId,
           messages: pass1Messages,
@@ -1412,6 +1417,7 @@ export function createTerminusAdapter(options: TerminusAdapterOptions): ChatMode
           ];
 
           attempt = yield* streamCompletionAttempt({
+            usageTurn,
             baseUrl,
             modelId,
             messages: recoveryMessages,
@@ -1436,6 +1442,7 @@ export function createTerminusAdapter(options: TerminusAdapterOptions): ChatMode
           // gets an answer instead of an empty bubble.
           if (attempt.accumulatedText.trim().length === 0 && attempt.bufferedTools.length === 0) {
             attempt = yield* streamCompletionAttempt({
+              usageTurn,
               baseUrl,
               modelId,
               messages: [
@@ -1497,6 +1504,7 @@ export function createTerminusAdapter(options: TerminusAdapterOptions): ChatMode
           if (allRepeated) {
             options.onPhaseChange('generating');
             const synthesisAttempt = yield* streamCompletionAttempt({
+              usageTurn,
               baseUrl,
               modelId,
               messages: [

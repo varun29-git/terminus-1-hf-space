@@ -51,6 +51,7 @@ import {
   useTelemetryStore,
 } from '@/lib/telemetryStore';
 import { executeToolByName } from '@/lib/tools/executors';
+import { isHostedUsage, setUsageAllowed, usageAllowed } from '@/lib/usageAnalytics';
 
 type SettingsSection = 'model' | 'tools' | 'data' | 'developer';
 
@@ -109,6 +110,7 @@ export const SettingsPage: FC<SettingsPageProps> = ({
   onClose,
 }) => {
   const [section, setSection] = useState<SettingsSection>('model');
+  const [anonymousUsage, setAnonymousUsage] = useState(usageAllowed);
   const [probeStatus, setProbeStatus] = useState<string | null>(null);
   const [probing, setProbing] = useState(false);
   const [expandedSchemas, setExpandedSchemas] = useState<Record<string, boolean>>({});
@@ -391,6 +393,19 @@ export const SettingsPage: FC<SettingsPageProps> = ({
                     ))}
                   </div>
                 </section>
+
+                {isHostedUsage() && <section className={cardClass}>
+                  <label className="flex items-center justify-between gap-4 text-sm font-semibold">
+                    Anonymous usage
+                    <input type="checkbox" checked={anonymousUsage} onChange={(event) => {
+                      setUsageAllowed(event.target.checked);
+                      setAnonymousUsage(usageAllowed());
+                    }} aria-label="Allow anonymous usage counts" />
+                  </label>
+                  <p className={mutedText}>Help us count visits and active browsers. No chat text or IP addresses are stored in analytics.
+                    {' '}<a href="/privacy/usage" target="_blank" rel="noopener" className="underline">Privacy details</a>
+                  </p>
+                </section>}
 
                 <section className={cardClass}>
                   <div className="flex flex-wrap items-start justify-between gap-3">

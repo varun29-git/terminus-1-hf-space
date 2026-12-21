@@ -17,12 +17,13 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 import anyio
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import HTMLResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.gzip import GZipMiddleware
 import httpx
 
 from chat_logic import CONTEXT_PER_CHAT, MAX_OUTPUT
+from usage_analytics import ID as USAGE_ID, UsageMiddleware, UsageRecorder
 
 MAX_BODY = 2 * 1024 * 1024
 SEARCH_MAX_RESULTS = 5
@@ -298,8 +299,9 @@ class WebAssets(StaticFiles):
         return response
 
 
-def create_web_app(static_dir=None,upstream='http://127.0.0.1:8080',transport=None):
+def create_web_app(static_dir=None,upstream='http://127.0.0.1:8080',transport=None,usage=None):
     gate=Admission()
+    usage = usage if usage is not None else UsageRecorder.from_environment()
     @asynccontextmanager
     async def lifespan(app):
         app.state.client=httpx.AsyncClient(base_url=upstream,transport=transport,headers={"Accept-Encoding":"identity"},
@@ -315,7 +317,44 @@ def create_web_app(static_dir=None,upstream='http://127.0.0.1:8080',transport=No
         await app.state.search_client.aclose()
     app=FastAPI(title='Compact Intelligence',docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
     app.add_middleware(GZipMiddleware,minimum_size=1024,compresslevel=4)
+    app.add_middleware(UsageMiddleware,recorder=usage)
     app.state.admission=gate
+    app.state.usage=usage
+
+    @app.post('/api/usage/visit')
+    async def usage_visit(request:Request):
+        origin=request.headers.get('origin')
+        if origin and (urlparse(origin).netloc!=request.headers.get('host') or urlparse(origin).scheme not in {'https','http'}):
+            raise error(403,'Cross-origin analytics are disabled.')
+        if not usage.enabled or usage.excluded(request.headers):
+            return Response(status_code=204,headers={'Cache-Control':'no-store'})
+        raw=bytearray()
+        async for part in request.stream():
+            raw.extend(part)
+            if len(raw)>256:raise error(413,'Invalid analytics event.')
+        try:body=json.loads(raw)
+        except (ValueError,UnicodeError):raise error(400,'Invalid analytics event.') from None
+        if not isinstance(body,dict) or set(body)!={'event_id'} or not isinstance(body['event_id'],str) or not USAGE_ID.fullmatch(body['event_id']):
+            raise error(400,'Invalid analytics event.')
+        if not usage.identity(request.headers).get('visitor'):
+            raise error(400,'A random browser identifier is required.')
+        saved=await usage.record('visit',body['event_id'],request.headers)
+        return Response(status_code=204 if saved else 503,headers={'Cache-Control':'no-store'})
+
+    @app.get('/privacy/usage',response_class=HTMLResponse)
+    async def usage_privacy():
+        return HTMLResponse('''<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usage privacy · Compact Intelligence</title><main style="max-width:42rem;margin:3rem auto;padding:1rem;font:16px/1.6 system-ui">
+<h1>Anonymous usage counts</h1><p>We count visits, active browsers, sessions and chat requests to understand how this demo is used.
+A random browser ID lasts up to 35 days; a session rotates after 30 minutes without activity. These identify a browser, not a person.
+We store only keyed hashes of these random IDs and numeric request outcomes in private Compact Intelligence storage.</p>
+<p>Analytics do not store prompts, responses, document contents, names, IP addresses, browsing URLs or user-agent strings.
+Per-event records expire after 35 days, with storage deletion following shortly afterward. Daily reports use Indian Standard Time.
+Known bots are filtered, but automated use cannot always be distinguished from people.</p>
+<p>Turn off Anonymous usage in Settings to stop future analytics from this browser. We also honor Do Not Track and Global Privacy Control.
+Clearing browser storage resets its identity. Different browsers and devices count separately.</p>
+<p>Classic/API requests without a browser ID are counted separately and are not treated as additional visitors.</p>
+<p><a href="/">Return to chat</a></p></main>''',headers={'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'})
 
     @app.exception_handler(HTTPException)
     async def handled(request,exc):
@@ -341,7 +380,7 @@ def create_web_app(static_dir=None,upstream='http://127.0.0.1:8080',transport=No
         try:
             payload=await run_search(request.app.state.search_client,query)
         except (httpx.HTTPError,RuntimeError,ValueError,KeyError) as exc:
-            print(json.dumps({'event':'search_error','query':query,'error':str(exc)[:300]}),flush=True)
+            print(json.dumps({'event':'search_error','type':type(exc).__name__}),flush=True)
             raise error(502,f'Web search is unavailable right now ({str(exc)[:160]}). Try again shortly.') from None
         payload={'ok':True,'query':query,**payload}
         if len(cache)>=SEARCH_CACHE_MAX:

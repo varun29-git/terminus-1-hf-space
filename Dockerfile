@@ -17,7 +17,7 @@ ENV PATH="/opt/venv/bin:$PATH" \
     CUDA_CACHE_PATH=/home/appuser/.cache/cuda \
     CUDA_CACHE_MAXSIZE=1073741824
 WORKDIR /home/appuser/app
-COPY --chown=1000:1000 app.py chat_logic.py web_gateway.py warmup_tools.json ./
+COPY --chown=1000:1000 app.py chat_logic.py web_gateway.py usage_analytics.py warmup_tools.json ./
 COPY --chown=1000:1000 web/ ./web/
 USER 1000:1000
 EXPOSE 7860
